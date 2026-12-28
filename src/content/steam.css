@@ -1,0 +1,135 @@
+.tf2h-bar {
+  background: #171a21;
+  border: 1px solid #2a475e;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 0 auto 14px;
+  max-width: 940px;
+  color: #c7d5e0;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tf2h-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tf2h-header {
+  justify-content: space-between;
+  border-bottom: 1px solid #26323f;
+  padding-bottom: 8px;
+}
+
+.tf2h-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tf2h-title {
+  font-size: 14px;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.tf2h-item-badge {
+  display: none;
+  background: #233344;
+  border: 1px solid #3c5b78;
+  color: #e6f2ff;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.tf2h-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #8f98a0;
+}
+
+.tf2h-input {
+  background: #101318;
+  border: 1px solid #324354;
+  border-radius: 4px;
+  color: #ffffff;
+  padding: 5px 8px;
+  font-size: 13px;
+  width: 82px;
+}
+
+select.tf2h-input {
+  width: auto;
+}
+
+.tf2h-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tf2h-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tf2h-btn {
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.tf2h-btn:hover {
+  opacity: 0.9;
+}
+
+.tf2h-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.tf2h-btn-primary {
+  background: #66c0f4;
+  color: #0e141b;
+}
+
+.tf2h-btn-ghost {
+  background: #2a475e;
+  color: #c7d5e0;
+}
+
+.tf2h-btn-danger {
+  background: #3b2327;
+  color: #f3a6a6;
+  border: 1px solid #6b333b;
+}
+
+.tf2h-status {
+  font-size: 12px;
+  color: #8f98a0;
+}
+
+.tf2h-ok {
+  color: #a4d007;
+}
+
+.tf2h-warn {
+  color: #e6a23c;
+}

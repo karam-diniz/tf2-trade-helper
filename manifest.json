@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "TF2 Trade Helper",
+  "version": "1.0.0",
+  "description": "Automatiza o cálculo e a inserção de chaves, metais e itens nas trocas de Team Fortress 2 a partir do backpack.tf.",
+  "homepage_url": "https://github.com/karam-diniz/tf2-trade-helper",
+  "icons": {
+    "48": "icons/48.png",
+    "96": "icons/96.png",
+    "128": "icons/128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tf2-trade-helper@karam-diniz.github.io",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://backpack.tf/*",
+    "https://next.backpack.tf/*",
+    "https://steamcommunity.com/tradeoffer/new/*"
+  ],
+  "background": {
+    "scripts": [
+      "src/background/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://backpack.tf/*",
+        "https://next.backpack.tf/*"
+      ],
+      "js": [
+        "src/utils/currency.js",
+        "src/content/backpack.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://steamcommunity.com/tradeoffer/new/*"
+      ],
+      "js": [
+        "src/utils/currency.js",
+        "src/content/steam.js"
+      ],
+      "css": [
+        "src/content/steam.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/content/steam-bridge.js"
+      ],
+      "matches": [
+        "https://steamcommunity.com/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Pacotes gerados e builds
+*.zip
+*.xpi
+web-ext-artifacts/
+dist/
+
+# Dependências (caso use web-ext via npm)
+node_modules/
+
+# Arquivos de sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
