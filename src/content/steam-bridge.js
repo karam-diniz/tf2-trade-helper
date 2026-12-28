@@ -384,12 +384,12 @@
     });
 
     if (!response.ok) {
-      throw new Error(`Steam retornou HTTP ${response.status} ao carregar inventário`);
+      throw new Error(`Steam returned HTTP ${response.status} while loading inventory`);
     }
 
     const data = await response.json();
     if (!data || !data.success) {
-      throw new Error('Inventário indisponível ou privado na Steam');
+      throw new Error('Inventory unavailable or private on Steam');
     }
 
     const rgInventory = data.rgInventory || {};
@@ -468,7 +468,7 @@
   async function handleFillTrade(payload) {
     const ready = await waitForTradeManager();
     if (!ready) {
-      throw new Error('Interface de troca da Steam ainda não terminou de carregar.');
+      throw new Error('Steam trade interface has not finished loading yet.');
     }
 
     installAssetHooks();

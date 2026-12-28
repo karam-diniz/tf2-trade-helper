@@ -14,8 +14,8 @@ In TF2 trading, prices are denominated in **Keys**, **Refined**, **Reclaimed**, 
 - **Two-sided auto-fill:** Places the target item and the exact amount of keys and metal (Refined, Reclaimed, and Scrap) into the Steam trade offer slots in a single batch.
 - **Fast lookup without freezing on massive inventories:** Queries Steam's inventory JSON on demand page by page and stops early as soon as the required item/currency is found—without rendering 150 pages of bot inventory in the DOM.
 - **Fractional key support:** Converts decimal key values (such as `1.33 keys`) using the current key exchange rate in `ref`.
-- **Automatic key rate + manual editing:** Syncs the key price while browsing `backpack.tf`, includes an on-demand refresh button, and provides editable inputs directly inside the Steam trade screen.
-- **Optional change calculation:** Disabled by default; when **Pull change** (*Puxar troco*) is checked, automatically pulls the required change from the partner's inventory if you lack smaller metal denominations.
+- **Automatic key rate + manual editing:** Syncs the key price directly from `backpack.tf` pages without requiring an API key, includes an on-demand **Refresh** button, and provides an editable **1 Key (ref)** field inside the Steam trade screen.
+- **Optional change calculation:** Disabled by default; when **Pull change** is checked, automatically pulls the required change from the partner's inventory if you lack smaller metal denominations.
 - **Missing currency warnings:** Clearly reports the exact number of missing keys or `ref`.
 - **One-click trade clear:** Removes all items added to the trade slots instantly.
 
@@ -29,7 +29,7 @@ tf2-trade-helper/
 ├── icons/                        # Extension icons (48px, 96px, 128px)
 ├── src/
 │   ├── background/
-│   │   └── background.js         # On-demand fetching of the current key price from backpack.tf
+│   │   └── background.js         # On-demand fetching of the current key price from backpack.tf HTML
 │   ├── utils/
 │   │   └── currency.js           # Fractional key conversion, base-9 math (scrap/rec/ref), and change logic
 │   └── content/
@@ -68,7 +68,7 @@ No build step or external dependencies are required.
 
 1. Open [backpack.tf](https://backpack.tf/) or [next.backpack.tf](https://next.backpack.tf/) and click the trade offer button on any listing (sell or buy order).
 2. Once the Steam trade offer tab opens, the **TF2 Trade Helper** bar automatically inserts the item and matching currency.
-3. For manual trades or adjustments, edit **Keys**, **Ref**, or **1 Key (ref)**, toggle **Puxar troco** (*Pull change*) if needed, and click **Inserir na troca** (*Insert into trade*) or **Limpar troca** (*Clear trade*).
+3. For manual trades or adjustments, edit **Keys**, **Ref**, or **1 Key (ref)**, toggle **Pull change** if needed, and click **Insert into trade** or **Clear trade**.
 4. Review the items in the trade slots and confirm/send the offer normally through Steam.
 
 ---

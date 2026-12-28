@@ -8,7 +8,7 @@ async function fetchKeyPriceFromBackpack() {
     || html.match(/key-price[^>]*>[\s\S]{0,60}?(\d+(?:\.\d+)?)\s*ref/i);
 
   if (!match) {
-    throw new Error('Cotação não encontrada no HTML');
+    throw new Error('Key price not found in page HTML');
   }
 
   const keyPrice = parseFloat(match[1]);

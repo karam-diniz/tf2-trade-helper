@@ -1,10 +1,10 @@
-# Política de Privacidade — TF2 Trade Helper
+# Privacy Policy — TF2 Trade Helper
 
-O **TF2 Trade Helper** respeita integralmente a sua privacidade:
+**TF2 Trade Helper** fully respects your privacy:
 
-- **Zero coleta de dados pessoais:** a extensão não coleta, registra, rastreia nem envia dados pessoais, inventários, histórico de trocas ou informações de conta para servidores externos.
-- **Armazenamento estritamente local:** utiliza apenas `browser.storage.local` no seu navegador para salvar a última cotação da chave (`keyPrice`) e transferir temporariamente os dados do anúncio clicado no `backpack.tf` / `next.backpack.tf` para a aba de troca da Steam (`pendingTrade`), apagando esse dado logo após o uso.
-- **Requisições realizadas:**
-  - `https://backpack.tf/`: apenas quando você clica em **Atualizar** para ler a cotação pública da *Mann Co. Supply Crate Key* (sem enviar cookies).
-  - `https://steamcommunity.com/tradeoffer/new/*`: consulta apenas o inventário de Team Fortress 2 necessário para preencher a oferta de troca que você mesmo abriu, usando a sua sessão ativa da Steam.
-- **Sem ações automáticas de envio:** a extensão apenas seleciona e posiciona os itens na janela de oferta. A confirmação e o envio final da troca são sempre feitos manualmente por você.
+- **Zero personal data collection:** The extension does not collect, log, track, or transmit personal data, inventories, trade histories, or account information to any external servers.
+- **Strictly local storage:** Uses only `browser.storage.local` in your browser to save the last key exchange rate (`keyPrice`) and temporarily pass clicked listing details from `backpack.tf` / `next.backpack.tf` to the Steam trade offer tab (`pendingTrade`), removing it immediately after use.
+- **Network requests performed:**
+  - `https://backpack.tf/`: Only when you click **Refresh** to read the public *Mann Co. Supply Crate Key* rate from the website HTML (without sending cookies).
+  - `https://steamcommunity.com/tradeoffer/new/*`: Queries only the Team Fortress 2 inventory pages required to populate the trade offer you opened, using your active Steam session.
+- **No automated trade submission:** The extension only selects and places items into the trade offer slots. Reviewing, confirming, and sending the offer are always performed manually by you.

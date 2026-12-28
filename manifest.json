@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TF2 Trade Helper",
   "version": "1.0.0",
-  "description": "Automatiza o cálculo e a inserção de chaves, metais e itens nas trocas de Team Fortress 2 a partir do backpack.tf.",
+  "description": "Automates key, metal, and item calculation and placement in Team Fortress 2 Steam trade offers from backpack.tf.",
   "homepage_url": "https://github.com/karam-diniz/tf2-trade-helper",
   "icons": {
     "48": "icons/48.png",

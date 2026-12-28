@@ -45,8 +45,8 @@
 
     const intentSelect = createEl('select', { id: 'tf2h-intent', className: 'tf2h-input' });
     intentSelect.append(
-      createEl('option', { value: 'sell' }, 'Comprar item (você paga)'),
-      createEl('option', { value: 'buy' }, 'Vender item (você recebe)')
+      createEl('option', { value: 'sell' }, 'Buy item (you pay)'),
+      createEl('option', { value: 'buy' }, 'Sell item (you receive)')
     );
     header.append(titleGroup, intentSelect);
 
@@ -89,28 +89,28 @@
       id: 'tf2h-refresh',
       type: 'button',
       className: 'tf2h-btn tf2h-btn-ghost'
-    }, 'Atualizar');
+    }, 'Refresh');
 
     const changeLabel = createEl('label', { className: 'tf2h-checkbox' });
     const changeCheck = createEl('input', { id: 'tf2h-change', type: 'checkbox' });
-    changeLabel.append(changeCheck, document.createTextNode('Puxar troco'));
+    changeLabel.append(changeCheck, document.createTextNode('Pull change'));
 
     const actions = createEl('div', { className: 'tf2h-actions' });
     const clearBtn = createEl('button', {
       id: 'tf2h-clear',
       type: 'button',
       className: 'tf2h-btn tf2h-btn-danger'
-    }, 'Limpar troca');
+    }, 'Clear trade');
     const applyBtn = createEl('button', {
       id: 'tf2h-apply',
       type: 'button',
       className: 'tf2h-btn tf2h-btn-primary'
-    }, 'Inserir na troca');
+    }, 'Insert into trade');
     actions.append(clearBtn, applyBtn);
 
     controls.append(keysWrap, refWrap, rateWrap, refreshBtn, changeLabel, actions);
 
-    const status = createEl('div', { id: 'tf2h-status', className: 'tf2h-status' }, 'Pronto.');
+    const status = createEl('div', { id: 'tf2h-status', className: 'tf2h-status' }, 'Ready.');
 
     container.append(header, controls, status);
 
@@ -160,7 +160,7 @@
     };
 
     const executeTradeFill = async (includeItem = true) => {
-      ui.status.textContent = 'Buscando itens e moedas...';
+      ui.status.textContent = 'Fetching items and currency...';
       ui.status.className = 'tf2h-status';
       ui.applyBtn.disabled = true;
 
@@ -186,16 +186,16 @@
 
         const warnings = [];
         if (result.itemNotFound) {
-          warnings.push(`Item "${currentItemName || currentAssetId}" não encontrado no inventário`);
+          warnings.push(`Item "${currentItemName || currentAssetId}" not found in inventory`);
         }
         if (result.missingKeys > 0) {
-          warnings.push(`Faltam ${result.missingKeys} key(s)`);
+          warnings.push(`Missing ${result.missingKeys} key(s)`);
         }
         if (result.missingScrap > 0) {
-          warnings.push(`Faltam ${window.TF2Currency.scrapToRefString(result.missingScrap)} ref`);
+          warnings.push(`Missing ${window.TF2Currency.scrapToRefString(result.missingScrap)} ref`);
         } else if (result.missingScrap < 0) {
           warnings.push(
-            `Troco incompleto: faltam ${window.TF2Currency.scrapToRefString(Math.abs(result.missingScrap))} ref do outro usuário`
+            `Incomplete change: partner is missing ${window.TF2Currency.scrapToRefString(Math.abs(result.missingScrap))} ref`
           );
         }
 
@@ -205,11 +205,11 @@
         } else {
           const scrapLabel = window.TF2Currency.scrapToRefString(target.totalScrap);
           const itemLabel = result.foundItemName ? `${result.foundItemName} + ` : '';
-          ui.status.textContent = `Inserido: ${itemLabel}${target.keys} key(s) e ${scrapLabel} ref${result.usedChange ? ' (com troco)' : ''}.`;
+          ui.status.textContent = `Inserted: ${itemLabel}${target.keys} key(s) and ${scrapLabel} ref${result.usedChange ? ' (with change)' : ''}.`;
           ui.status.className = 'tf2h-status tf2h-ok';
         }
       } catch (error) {
-        ui.status.textContent = `Erro ao preencher: ${error.message}`;
+        ui.status.textContent = `Failed to fill trade: ${error.message}`;
         ui.status.className = 'tf2h-status tf2h-warn';
       } finally {
         ui.applyBtn.disabled = false;
@@ -222,23 +222,23 @@
     });
 
     ui.refreshBtn.addEventListener('click', async () => {
-      ui.status.textContent = 'Buscando cotação no backpack.tf...';
+      ui.status.textContent = 'Fetching key price from backpack.tf...';
       const res = await browser.runtime.sendMessage({ type: 'FETCH_KEY_PRICE' });
       if (res?.keyPrice) {
         ui.rateInput.value = res.keyPrice;
       }
       ui.status.textContent = res?.ok
-        ? `Cotação atualizada: 1 key = ${res.keyPrice} ref.`
-        : `Não foi possível atualizar automaticamente (usando ${res?.keyPrice || ui.rateInput.value} ref).`;
+        ? `Key price updated: 1 key = ${res.keyPrice} ref.`
+        : `Could not auto-update key price (using ${res?.keyPrice || ui.rateInput.value} ref).`;
     });
 
     ui.clearBtn.addEventListener('click', async () => {
       try {
         await callBridge('CLEAR_TRADE');
-        ui.status.textContent = 'Troca limpa.';
+        ui.status.textContent = 'Trade cleared.';
         ui.status.className = 'tf2h-status';
       } catch (error) {
-        ui.status.textContent = `Erro ao limpar: ${error.message}`;
+        ui.status.textContent = `Failed to clear trade: ${error.message}`;
         ui.status.className = 'tf2h-status tf2h-warn';
       }
     });
